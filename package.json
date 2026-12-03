@@ -23,7 +23,8 @@
     "copyright": "Copyright © 2026 Trenton Taylor",
     "files": [
       "app/**/*",
-      "!app/__tests__/**"
+      "!app/__tests__/**",
+      "!app/agents/**"
     ],
     "directories": {
       "buildResources": "build",
