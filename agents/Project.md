@@ -6,7 +6,7 @@ A ten-lesson desktop course on working out a project schedule by hand, built wit
 
 - `app/index.html` is the whole course: its CSS and JS are inline, with no build step. It also opens in a plain browser.
 - `app/main.js` only opens the window and sends any outside link to the browser.
-- `app/__tests__/main.test.js` walks the whole course in a real window. package.json's `build.files` leaves it and `app/agents/` out of the app.
+- `app/__tests__/main.test.js` walks the whole course in a real window. package.json's `build.files` leaves it out of the app, and does not list `agents/`.
 
 ## Commands
 
