@@ -5,7 +5,7 @@
   "description": "A ten-lesson desktop course on working out a project schedule by hand",
   "license": "MIT",
   "author": "Trenton Taylor",
-  "main": "main.js",
+  "main": "app/main.js",
   "scripts": {
     "start": "electron .",
     "verify": "electron test/verify.js",
@@ -22,8 +22,8 @@
     "productName": "Critical Path Drill",
     "copyright": "Copyright © 2026 Trenton Taylor",
     "files": [
-      "main.js",
-      "app/**/*"
+      "app/**/*",
+      "!app/__tests__/**"
     ],
     "directories": {
       "buildResources": "build",

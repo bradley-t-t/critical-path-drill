@@ -14,7 +14,7 @@ function createWindow () {
     webPreferences: { contextIsolation: true, nodeIntegration: false }
   })
   win.once('ready-to-show', () => win.show())
-  win.loadFile(path.join(__dirname, 'app', 'index.html'))
+  win.loadFile(path.join(__dirname, 'index.html'))
   // The course has no links of its own, but anything that tries to open one goes to the browser.
   win.webContents.setWindowOpenHandler(({ url }) => {
     shell.openExternal(url)
