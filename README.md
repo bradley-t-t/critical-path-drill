@@ -68,5 +68,6 @@ npm run icon       # redraws build/icon.png
 
 Pushes to `main` and every pull request build and test on both a Mac and a Windows runner.
 Pushing a `v*` tag attaches the installers to a release.
+Work goes on a short branch and lands on `main` through one squash pull request behind the shared `check`, which refuses AI attribution.
 
 Built with [Electron](https://www.electronjs.org).
