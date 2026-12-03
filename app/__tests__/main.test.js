@@ -1,6 +1,5 @@
-// Walks the whole course in a real app window: reads each lesson, answers every practice
-// problem from the drill's own solver, and checks the marking, the scaffolding, the
-// critical-path check and the saved progress.
+// Walks the whole course in a real window, answering every problem from the drill's own
+// solver, and checks the marking, the hints, the critical-path check and saved progress.
 const { app, BrowserWindow } = require('electron')
 const assert = require('node:assert/strict')
 const path = require('node:path')
