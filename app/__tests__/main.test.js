@@ -3,7 +3,6 @@
 // critical-path check and the saved progress.
 const { app, BrowserWindow } = require('electron')
 const assert = require('node:assert/strict')
-const fs = require('node:fs')
 const path = require('node:path')
 
 app.disableHardwareAcceleration()
@@ -156,26 +155,6 @@ async function main () {
   const back = await run(win, SNAPSHOT)
   assert.equal(back.stage, stages.length - 1, 'reopening should come back to the same lesson')
   assert.equal(back.total, solvedAll, 'reopening should remember how much has been solved')
-
-  // Pictures for the README: the lesson, then a practice problem part way through.
-  if (process.env.CPD_SCREENSHOT) {
-    await run(win, "state.stage = 1; state.solved = 0; state.total = 2; lessonView(); return true")
-    await win.webContents.executeJavaScript(painted)
-    fs.writeFileSync(path.join(__dirname, '..', 'docs', 'lesson.png'), (await win.webContents.capturePage()).toPNG())
-    await run(win, `
-      state.stage = 6; state.solved = 1; state.total = 13; practiceView()
-      const ins = [...document.querySelectorAll('#chart input')]
-      for (const el of ins.slice(0, Math.round(ins.length * 0.45))) {
-        el.value = String(R.by[el.dataset.k][el.dataset.f])
-        el.dispatchEvent(new Event('change', { bubbles: true }))
-      }
-      const el = ins[ins.length - 1]
-      el.value = String(R.by[el.dataset.k][el.dataset.f] + 2)
-      el.dispatchEvent(new Event('change', { bubbles: true }))
-      return true`)
-    await win.webContents.executeJavaScript(painted)
-    fs.writeFileSync(path.join(__dirname, '..', 'docs', 'practice.png'), (await win.webContents.capturePage()).toPNG())
-  }
 
   // Starting over clears the lot.
   await win.loadFile(PAGE)
