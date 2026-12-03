@@ -1,0 +1,8 @@
+{
+  "src": ["app"],
+  "entry": ["app/main.js"],
+  "acronyms": [],
+  "names": ["Trenton", "Trent", "Taylor"],
+  "keep": [],
+  "keepWhy": {}
+}
