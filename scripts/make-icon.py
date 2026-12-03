@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
-"""Draws build/icon.png, the one source image electron-builder turns into a Mac .icns and a
-Windows .ico. Three white task boxes in a chain are the critical path; the pale box hanging
-below is the branch with slack. Run it with: npm run icon"""
+"""Draws build/icon.png, the one image electron-builder turns into the Mac .icns and the
+Windows .ico. Run it with: npm run icon"""
 
 from PIL import Image, ImageDraw
 

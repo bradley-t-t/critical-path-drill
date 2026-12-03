@@ -30,7 +30,6 @@ h1,h2,h3,p,ul,ol{margin:0}
 button{font:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
-/* ---- frame ---- */
 header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);
   padding:12px max(20px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .brand{font-weight:650;letter-spacing:-.01em;white-space:nowrap}
@@ -51,7 +50,6 @@ footer{border-top:1px solid var(--line);background:var(--panel);color:var(--mute
 .link{background:none;border:0;color:var(--muted);text-decoration:underline;padding:4px;font-size:13px}
 .link:hover{color:var(--fg)}
 
-/* ---- cards and type ---- */
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:22px 24px}
 .stack{display:grid;gap:18px}
 .eyebrow{font-size:12px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
@@ -71,7 +69,6 @@ h2{font-size:23px;letter-spacing:-.015em;margin-top:4px}
 .btn.primary:hover{filter:brightness(1.06)}
 .btn:disabled{opacity:.45;cursor:default}
 
-/* ---- the chart ---- */
 .board{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);
   padding:8px;overflow-x:auto}
 .fit{position:relative;margin:0 auto}
@@ -108,7 +105,6 @@ h2{font-size:23px;letter-spacing:-.015em;margin-top:4px}
 .node.marked{border-color:var(--crit);box-shadow:0 0 0 2px var(--crit)}
 .node.marked .name{background:var(--critbg);color:var(--crit)}
 
-/* ---- feedback ---- */
 #hint{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px 18px;min-height:56px;
   box-shadow:var(--shadow);display:grid;gap:8px;align-content:start}
 #hint.ok{border-color:var(--ok);background:var(--okbg)}
@@ -146,13 +142,8 @@ h2{font-size:23px;letter-spacing:-.015em;margin-top:4px}
 <script>
 "use strict"
 
-/* ------------------------------------------------------------------ *
- * A schedule is a list of [name, duration, "predecessors"].
- * solve() runs the forward and backward pass over one, in whichever
- * way of counting days the lesson is using:
- *   off = 0  days are points in time, so nothing is added or subtracted
- *   off = 1  days are whole working days, so the ±1 shows up everywhere
- * ------------------------------------------------------------------ */
+// A schedule is a list of [name, duration, "predecessors"]. off = 0 counts days as points in
+// time; off = 1 counts whole working days, which adds the ±1 to every rule.
 function solve (acts, off) {
   const by = {}
   acts.forEach(([n, d, p]) => { by[n] = { n, d, pred: p ? p.split(',') : [], succ: [] } })
@@ -178,7 +169,6 @@ const NAMES = { es: 'earliest start', ef: 'earliest finish', ls: 'latest start',
 const FORWARD = ['es', 'ef']
 const BACKWARD = ['ls', 'lf']
 
-/* ---------------------------- problems ---------------------------- */
 const letter = i => String.fromCharCode(65 + i)
 const roll = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1))
 
@@ -222,10 +212,8 @@ function oneChain (r) {
   return c.length > 1
 }
 
-// Two passes. Asking for a second task with slack reads better on a float lesson, but a
-// shape with one pair of parallel tasks can never have two, so the first pass runs out
-// every time and the second drops that. Without it those stages fell through to a raw
-// schedule and one in eight had no slack at all, in the lesson about slack.
+// The second pass accepts one task with slack: a shape with only one pair of parallel
+// tasks can never have two, and without it those lessons could get a problem with no slack.
 function problemFor (stage) {
   for (const least of [2, 1]) {
     for (let i = 0; i < 400; i++) {
@@ -241,7 +229,6 @@ function problemFor (stage) {
   return SHAPES[stage.shape]()
 }
 
-/* ----------------------------- lessons ---------------------------- */
 const STAGES = [
   {
     id: 'forward-line',
@@ -365,7 +352,6 @@ const STAGES = [
   }
 ]
 
-/* ---------------------------- progress ---------------------------- */
 const KEY = 'critical-path-drill/progress/1'
 const fresh = () => ({ stage: 0, solved: 0, total: 0, view: 'lesson' })
 let state = fresh()
@@ -382,7 +368,6 @@ function save () {
   try { localStorage.setItem(KEY, JSON.stringify(state)) } catch (e) {}
 }
 
-/* ------------------------------ view ------------------------------ */
 const $ = id => document.getElementById(id)
 const stage = () => STAGES[state.stage]
 let acts = null, R = null, other = null, marked = new Set(), checked = false
@@ -500,7 +485,6 @@ function doneView () {
   paint()
 }
 
-/* ----------------------------- drawing ---------------------------- */
 // Layered layout: long arrows get waypoints in the columns they cross, so they run in the
 // gaps between boxes instead of behind them; rows are reordered to reduce crossings.
 function layout () {
@@ -645,7 +629,6 @@ function fit () {
 }
 window.addEventListener('resize', fit)
 
-/* ---------------------------- answering --------------------------- */
 function why (k, f) {
   const a = R.by[k], one = stage().off
   switch (f) {
@@ -792,7 +775,6 @@ function finish (extra) {
   paint()
 }
 
-/* ---------------------------- wiring ------------------------------ */
 document.addEventListener('change', e => { if (e.target.matches('#chart input')) grade(e.target, true) })
 document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && e.target.matches('#chart input')) { e.preventDefault(); grade(e.target, true); e.target.blur() }
