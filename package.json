@@ -8,7 +8,7 @@
   "main": "app/main.js",
   "scripts": {
     "start": "electron .",
-    "verify": "electron test/verify.js",
+    "verify": "electron app/__tests__/main.test.js",
     "icon": "python3 scripts/make-icon.py",
     "dist": "electron-builder",
     "dist:all": "electron-builder --mac --arm64 --x64"

@@ -10,7 +10,7 @@ app.disableHardwareAcceleration()
 // Keep the test's own saved progress away from the copy you practise with.
 app.setPath('userData', path.join(app.getPath('temp'), 'critical-path-drill-verify'))
 
-const PAGE = path.join(__dirname, '..', 'app', 'index.html')
+const PAGE = path.join(__dirname, '..', 'index.html')
 const painted = 'new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))'
 
 const run = (win, code) => win.webContents.executeJavaScript(`(() => { ${code} })()`)
